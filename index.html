@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵犀掌诀 - 问缘寻方</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #f5f3ef;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #c8102e;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .select-box {
+            margin-bottom: 20px;
+        }
+        .select-box label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .select-box select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fff;
+            outline: none;
+        }
+        .calc-btn {
+            width: 100%;
+            padding: 14px;
+            background: #c8102e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 10px 0 30px;
+        }
+        .calc-btn:hover {
+            background: #a80e26;
+        }
+        .result-box {
+            border: 1px solid #c8102e;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-title {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .result-direction {
+            font-size: 32px;
+            font-weight: bold;
+            color: #c8102e;
+            margin: 10px 0;
+        }
+        .result-luck {
+            font-size: 20px;
+            color: #f59e0b;
+            font-weight: 500;
+        }
+        .result-desc {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+        .rule-box {
+            margin-top: 30px;
+        }
+        .rule-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #c8102e;
+        }
+        .rule-content {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .rule-content p {
+            margin-bottom: 8px;
+        }
+        .rule-content b {
+            color: #c8102e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">灵犀掌诀</div>
+        <div class="subtitle">问缘·寻方 | 以掌中乾坤，测姻缘方位</div>
+
+        <!-- 阴历月份选择 -->
+        <div class="select-box">
+            <label for="lunar-month">阴历月份</label>
+            <select id="lunar-month">
+                <option value="1">1月 (寅)</option>
+                <option value="2">2月 (卯)</option>
+                <option value="3">3月 (辰)</option>
+                <option value="4">4月 (巳)</option>
+                <option value="5">5月 (午)</option>
+                <option value="6">6月 (未)</option>
+                <option value="7">7月 (申)</option>
+                <option value="8">8月 (酉)</option>
+                <option value="9">9月 (戌)</option>
+                <option value="10">10月 (亥)</option>
+                <option value="11">11月 (子)</option>
+                <option value="12">12月 (丑)</option>
+            </select>
+        </div>
+
+        <!-- 阴历日期选择 -->
+        <div class="select-box">
+            <label for="lunar-day">阴历日期</label>
+            <select id="lunar-day">
+                <option value="1">1日</option><option value="2">2日</option><option value="3">3日</option>
+                <option value="4">4日</option><option value="5">5日</option><option value="6">6日</option>
+                <option value="7">7日</option><option value="8">8日</option><option value="9">9日</option>
+                <option value="10">10日</option><option value="11">11日</option><option value="12">12日</option>
+                <option value="13">13日</option><option value="14">14日</option><option value="15">15日</option>
+                <option value="16">16日</option><option value="17">17日</option><option value="18">18日</option>
+                <option value="19">19日</option><option value="20">20日</option><option value="21">21日</option>
+                <option value="22">22日</option><option value="23">23日</option><option value="24">24日</option>
+                <option value="25">25日</option><option value="26">26日</option><option value="27">27日</option>
+                <option value="28">28日</option><option value="29">29日</option><option value="30">30日</option>
+            </select>
+        </div>
+
+        <!-- 测算按钮 -->
+        <button class="calc-btn" onclick="calcDirection()">掌上推演</button>
+
+        <!-- 结果展示 -->
+        <div class="result-box" id="result-box">
+            <div class="result-title">推演结果</div>
+            <div class="result-direction" id="result-direction">——</div>
+            <div class="result-luck" id="result-luck">——</div>
+            <div class="result-desc" id="result-desc">* 中指指尖朝向推演方位，掌心向上 <br> 注：以出生地为基准点</div>
+        </div>
+
+        <!-- 排盘规则与图解说明 -->
+        <div class="rule-box">
+            <div class="rule-title">掌中诀图解 & 排盘规则</div>
+            <div class="rule-content">
+                <p><b>排盘规则</b>：伸出左手，掌心向上。从无名指指根开始，顺时针排列：子丑寅卯，辰巳午未，申酉戌亥</p >
+                <p><b>月份换算</b>：<b>正月是寅月！</b>正月=寅，二月=卯，三月=辰，四月=巳，五月=午，六月=未，七月=申，八月=酉，九月=戌，十月=亥，十一月=子，十二月=丑</p >
+                <p><b>方位对应</b>：子午卯酉为四正：子(北)，午(南)，卯(东)，酉(西)</p >
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 十二地支-方位映射（核心推演规则）
+        const zhi2dir = {
+            子: {name: "正北", luck: "吉", extend: "东西"},
+            丑: {name: "东北", luck: "吉", extend: "南北"},
+            寅: {name: "东北", luck: "吉", extend: "东西"},
+            卯: {name: "正东", luck: "吉", extend: "南北"},
+            辰: {name: "东南", luck: "吉", extend: "东西"},
+            巳: {name: "东南", luck: "吉", extend: "南北"},
+            午: {name: "正南", luck: "吉", extend: "南北"},
+            未: {name: "西南", luck: "吉", extend: "东西"},
+            申: {name: "西南", luck: "吉", extend: "南北"},
+            酉: {name: "正西", luck: "吉", extend: "东西"},
+            戌: {name: "西北", luck: "吉", extend: "南北"},
+            亥: {name: "西北", luck: "吉", extend: "东西"}
+        };
+        // 月份对应地支（正月寅=1，依次顺延）
+        const month2zhi = ["寅","卯","辰","巳","午","未","申","酉","戌","亥","子","丑"];
+        // 十二地支循环
+        const zhiList = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+
+        // 核心推演计算
+        function calcDirection() {
+            // 获取选择的阴历月份、日期
+            const month = parseInt(document.getElementById("lunar-month").value) - 1;
+            const day = parseInt(document.getElementById("lunar-day").value);
+            // 第一步：取月份对应的地支
+            const baseZhi = month2zhi[month];
+            // 第二步：找地支在循环中的索引，日期数顺延（掌诀核心推演逻辑）
+            const baseIndex = zhiList.findIndex(item => item === baseZhi);
+            const resultIndex = (baseIndex + day - 1) % 12;
+            const resultZhi = zhiList[resultIndex];
+            // 获取方位结果
+            const res = zhi2dir[resultZhi];
+            // 渲染结果到页面
+            document.getElementById("result-direction").innerText = res.name;
+            document.getElementById("result-luck").innerText = res.luck;
+            document.getElementById("result-desc").innerText = `* 中指指尖朝向${res.name}，掌心向上
+以此为中心，向 ${res.extend} 方向延伸
+释义：缘定三生，方位既定。
+注：以出生地为基准点`;
+        }
+
+        // 初始化默认测算（1月1日，对应原示例正南）
+        window.onload = function() {
+            calcDirection();
+        };
+    </script>
+</body>
+</html>
